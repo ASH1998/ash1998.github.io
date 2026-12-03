@@ -72,7 +72,7 @@
 /* Keep Cooee's coloured wordmark legible; hide the tagline at this small size. */
 .company-logo.company-logo-cooee{width:80px;flex-basis:80px;height:20px;padding:0;background:none;border-radius:0;overflow:hidden;align-items:flex-start}
 .company-logo.company-logo-cooee img{width:80px;max-width:none;max-height:none;flex-shrink:0}
-.current{display:flex;flex-direction:column;gap:4px;max-width:390px;margin-top:32px;padding:15px 18px;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(164,178,255,.09),rgba(164,178,255,.015));color:var(--text)}
+.current{display:flex;flex-direction:column;gap:4px;margin-top:32px;padding:15px 18px;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(164,178,255,.09),rgba(164,178,255,.015));color:var(--text)}
 .current-label{font-size:11px;letter-spacing:.07em;color:#b3c0df}
 .current strong{font-size:17px;font-weight:500;line-height:1.5}
 #experience>h2{font-size:clamp(34px,3.4vw,48px);line-height:1.1}
@@ -106,6 +106,23 @@
   .role-impact dd{font-size:19px}
 }
 
+.hero-copy > :is(.current, .github-wrapped) {
+  max-width: 390px;
+}
+
+.github-wrapped {
+  display: block;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+
+.github-wrapped img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
 /* Wide screens (1800px+ CSS width, e.g. 24-27" monitors at 100%): widen the content column and
    bring the particle stage next to it. Laptops and Macs (about 1280-1728px) are unaffected. */
 @media(min-width:1800px){
@@ -116,18 +133,5 @@
   .section-intro{max-width:640px}
   .timeline,.skill-row,.education,.early-work,.article-link,.achievements{max-width:760px}
   .particle-stage{left:calc(var(--wide-left) + 860px);width:min(900px,calc(100vw - var(--wide-left) - 860px - 5vw))}
-}
-
-.github-wrapped {
-  display: block;
-  max-width: 390px;
-  margin-top: 18px;
-  border-radius: 10px;
-}
-
-.github-wrapped img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: inherit;
+  .hero-copy > :is(.current, .github-wrapped){max-width:clamp(460px,24vw,540px)}
 }
