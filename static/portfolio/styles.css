@@ -117,3 +117,17 @@
   .timeline,.skill-row,.education,.early-work,.article-link,.achievements{max-width:760px}
   .particle-stage{left:calc(var(--wide-left) + 860px);width:min(900px,calc(100vw - var(--wide-left) - 860px - 5vw))}
 }
+
+.github-wrapped {
+  display: block;
+  max-width: 390px;
+  margin-top: 18px;
+  border-radius: 10px;
+}
+
+.github-wrapped img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
