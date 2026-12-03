@@ -73,8 +73,8 @@
 .company-logo.company-logo-cooee{width:80px;flex-basis:80px;height:20px;padding:0;background:none;border-radius:0;overflow:hidden;align-items:flex-start}
 .company-logo.company-logo-cooee img{width:80px;max-width:none;max-height:none;flex-shrink:0}
 .current{display:flex;flex-direction:column;gap:4px;margin-top:32px;padding:15px 18px;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(164,178,255,.09),rgba(164,178,255,.015));color:var(--text)}
-.current-label{font-size:11px;letter-spacing:.07em;color:#b3c0df}
-.current strong{font-size:17px;font-weight:500;line-height:1.5}
+.current-label{font-size:13px;letter-spacing:.07em;color:#b3c0df}
+.current strong{font-size:19px;font-weight:500;line-height:1.5}
 #experience>h2{font-size:clamp(34px,3.4vw,48px);line-height:1.1}
 #experience .section-intro{margin-bottom:30px}
 .timeline{padding-left:22px;border-left:1px solid rgba(164,178,255,.22)}
@@ -98,7 +98,7 @@
 }
 @media(max-width:700px){
   .current{margin-top:28px;padding:13px 15px}
-  .current strong{font-size:16px}
+  .current strong{font-size:18px}
   .timeline{padding-left:17px}
   .timeline .role::before{left:-22px}
   .timeline .role-panel{padding:20px 15px}
@@ -108,6 +108,12 @@
 
 .hero-copy > :is(.current, .github-wrapped) {
   max-width: 390px;
+}
+
+@media (min-width: 1440px) {
+  .hero-copy > :is(.current, .github-wrapped) {
+    max-width: clamp(480px, 33vw, 680px);
+  }
 }
 
 .github-wrapped {
@@ -133,5 +139,4 @@
   .section-intro{max-width:640px}
   .timeline,.skill-row,.education,.early-work,.article-link,.achievements{max-width:760px}
   .particle-stage{left:calc(var(--wide-left) + 860px);width:min(900px,calc(100vw - var(--wide-left) - 860px - 5vw))}
-  .hero-copy > :is(.current, .github-wrapped){max-width:clamp(460px,24vw,540px)}
 }
