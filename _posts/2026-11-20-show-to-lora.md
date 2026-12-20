@@ -13,6 +13,8 @@ image_alt: "Show-to-LoRA pipeline: k example pages go through the frozen base mo
 
 I built a small hypernetwork that reads four example pages of a new document type and outputs a LoRA adapter for MiniCPM-V in one forward pass, with nothing trained at use time. Across 78 document tasks the network never saw during training, those adapters raised field-level F1 from **0.728 to 0.881** and helped on **71 of the 78** tasks. This post explains how the system works, the checks I ran before building each piece, what the results do and don't show yet, and where to find the code and weights.
 
+[Read the preprint (PDF)](/static/papers/Show-to-LoRA.pdf) · [Cite this paper](#cite-this-paper)
+
 Small vision-language models now run on a laptop or a phone, yet they constantly meet document layouts they have never seen: a new invoice template, a lab's report format, a shipping label. The usual fix is to fine-tune an adapter for each layout. That requires a GPU, a training loop, and someone who knows how to run it.
 
 I wanted something closer to teaching a person: show the model a few pages with the right answers and let it pick up the pattern. That is the idea behind **Show-to-LoRA**, which reads a handful of example pages and writes a LoRA adapter for the frozen model in a single forward pass. I built it on [MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B) as an entry in OpenBMB's MiniCPM Spark Program (On-Device Agent Challenge). A [companion post](/blog/show-to-lora-blood-counts/) applies it to a real-world case: reading blood test reports.
@@ -150,3 +152,24 @@ From the first headroom check to the final evaluation, the whole project used ab
 ## What's next
 
 The point of all this is an on-device agent. It hits a document it reads badly, the user corrects a few pages, and it installs a new 3.6 MB skill in seconds, keeping a local library of them. The [next post](/blog/show-to-lora-blood-counts/) walks through that loop on real blood test reports, including the parts that still don't work.
+
+## Cite this paper
+
+Mishra, A. (2026). *Show-to-LoRA: Generating document extraction adapters from four labeled pages* [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25459117](https://doi.org/10.5281/zenodo.25459117)
+
+LaTeX citation: `\cite{mishra2026showtolora}`
+
+{% raw %}
+```bibtex
+@misc{mishra2026showtolora,
+  author    = {Mishra, Ashutosh},
+  title     = {{Show-to-LoRA}: Generating Document Extraction
+               Adapters from Four Labeled Pages},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25459117},
+  url       = {https://doi.org/10.5281/zenodo.25459117}
+}
+```
+{% endraw %}
